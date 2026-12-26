@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Founder OS</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2b2566">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:20px;padding:24px;background:#2b2566;color:#fff;font:17px/1.5 system-ui,sans-serif;text-align:center}img{width:112px}h1{margin:0;font-size:30px;line-height:1.1}p{margin:0;max-width:32ch}a,button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:14px;background:#fff;color:#2b2566;font:600 17px system-ui,sans-serif;text-decoration:none}:focus-visible{outline:3px solid #a99bff;outline-offset:3px}[hidden]{display:none}</style></head>
+<body><img src="icon-512.png" alt=""><h1>Founder OS</h1>
+<p id="how">Tap Install to add it to your phone. If there’s no button, use Chrome’s three dots, then Install.</p>
+<button id="install" hidden>Install</button>
+<a id="open" href="https://claude.ai/artifact/Qz5xDiRRg1a8TreoQfLkFj" hidden>Open</a>
+<script>{
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+const $=i=>document.getElementById(i),inApp=matchMedia('(display-mode: standalone)').matches;
+if(inApp){
+  $('how').hidden=true;$('open').hidden=false;
+  // Open the board once per launch; coming back shows the Open button instead of bouncing.
+  let gone;try{gone=sessionStorage.gone;sessionStorage.gone=1}catch{}
+  if(!gone)location.href=$('open').href;
+}else{
+  let ask;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('install').hidden=false});
+  $('install').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('install').hidden=true};
+  addEventListener('appinstalled',()=>{$('install').hidden=true;$('how').textContent='Done. Look for Founder OS in your app list.'});
+}
+}</script></body></html>
